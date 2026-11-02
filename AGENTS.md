@@ -36,3 +36,11 @@
 - Kill the whole process tree (child processes too), then verify nothing still listens on
   the port (e.g. `lsof -ti :PORT`).
 - Only stop processes you started; never kill ones that were already running.
+
+# Source of Truth
+
+- Treat source code as the source of truth. Docs, READMEs and AGENTS.md/CLAUDE.md files
+  in a repo are often stale; when they conflict with the code, follow the code and
+  mention the conflict.
+- When writing new code, match existing patterns and style instead of introducing new
+  ones.
