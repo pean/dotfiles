@@ -95,10 +95,11 @@ gaps.outer.right =      0
     # since it's right often enough to be worth the key.
     cmd-alt-g = 'exec-and-forget osascript -e "tell application \"Ghostty\" to new window"'
 
-    # Rex Beta has no AppleScript dictionary (and no `rex` CLI on PATH), so
-    # click File > New Window through System Events. This activates Rex, so it
-    # may jump to a workspace that already has a Rex window.
-    cmd-alt-r = 'exec-and-forget osascript -e "tell application \"System Events\" to tell process \"Rex\" to click menu item \"New Window\" of menu 1 of menu bar item \"File\" of menu bar 1"'
+    # New Rex window on the "main" session instead of a fresh auto-named one.
+    # The script opens a window through the Rex CLI, then switches it to main.
+    # This activates Rex, so it may jump to a workspace that already has a
+    # Rex window.
+    cmd-alt-r = 'exec-and-forget ~/.dotfiles/scripts/rex-new-window.sh main'
 
     alt-slash = 'layout tiles horizontal vertical'
     alt-comma = 'layout accordion horizontal vertical'
