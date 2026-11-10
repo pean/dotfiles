@@ -978,6 +978,22 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// A new tab opens with focus in the location bar, and this page often loads after
+// typing has started there. So the prompt never takes focus from the browser: it
+// takes it only once the page itself has focus, on load or when Tab or a click
+// moves focus into the page.
+const PLACEHOLDER = input.placeholder;
+
+function claimFocus() {
+  const pageHasFocus = document.hasFocus();
+  input.placeholder = pageHasFocus ? PLACEHOLDER : `${PLACEHOLDER} · tab here`;
+  if (pageHasFocus && document.activeElement === document.body) input.focus();
+}
+
+window.addEventListener("focus", claimFocus);
+window.addEventListener("blur", claimFocus);
+claimFocus();
+
 renderChrome();
 renderBookmarks();
 drawCachedLocal();
