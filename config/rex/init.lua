@@ -16,6 +16,7 @@
 --   Sessions
 --     s  switch session     q  previous          w  next
 --     R  rename session (shift+r)
+--     f  session switcher     D  prune empty sessions (shift+d)
 --   Scrollback
 --     [  open scrollback in nvim (read-only): v/V to select, y to yank to
 --        the system clipboard, :q to return
@@ -165,6 +166,21 @@ rex.action{
 }
 p("f", "popup_session_switcher")
 
+-- Prune throwaway sessions: auto-named (adjective-noun), one pane, idle shell.
+-- Shows a dry run first and asks before killing. The current session is kept.
+rex.action{
+  name  = "popup_prune_sessions",
+  title = "Popup: prune empty sessions",
+  run   = function(ctx)
+    local script = os.getenv("HOME") .. "/.dotfiles/scripts/rex-prune-sessions.sh"
+    local sh = string.format(
+      'REX_SESSION=%q; export REX_SESSION; %q --dry-run && read -n1 -p "Kill these? [y/N] " a && echo && '
+        .. '[ "$a" = y ] && %q; read -n1 -p "Press any key"',
+      ctx.session_id, script, script)
+    popup(ctx, { "bash", "-c", sh }, { 0.2, 0.15, 0.6, 0.6 })
+  end,
+}
+p("shift+d", "popup_prune_sessions")
 
 -- vim-tmux-navigator equivalent: ctrl+h/j/k/l moves between Rex panes, but is
 -- passed through to nvim/vim when the focused pane runs one. The Neovim side
