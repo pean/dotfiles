@@ -44,3 +44,14 @@
   mention the conflict.
 - When writing new code, match existing patterns and style instead of introducing new
   ones.
+
+# Starting Claude in a New Twine/Rex Session
+
+- Create it with `twine --mux rex worktree --background [--create] REPO BRANCH`; the
+  session label is `REPO/BRANCH` (`rex ls --json`).
+- Twine's `dev` layout types a command into each pane's shell (`~/.config/twine/config.toml`).
+  Never send `claude` to a pane still running nvim or `bin/rails console`.
+- Start claude in the pane that ran `git diff` — its shell is free once the diff exits. Find
+  it with `rex capture -s SESSION -b BLOCK --trim` (the pane showing a `git diff` line).
+- Pass the prompt via a temp file to avoid fish quoting issues: write it to the file, then
+  `rex send ... 'claude "$(cat FILE)"'` followed by `rex send-key ... enter`.
