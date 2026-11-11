@@ -4,7 +4,11 @@
     "allow": [
       "mcp__claude_ai_Linear__get_issue",
       "mcp__claude_ai_Linear__list_teams",
-      "Bash(bun run typecheck*)"
+      "Bash(bun run typecheck*)",
+      "Bash(gh pr comment*)",
+      "Bash(gh pr edit*)",
+      "Bash(rex send:*)",
+      "Bash(rex send-key:*)"
     ],
     "deny": [
       "Read(**/.env)",
@@ -143,7 +147,7 @@
       "Bash(*gh_token*)"
     ]
   },
-  "model": "opus[1m]",
+  "model": "opus",
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true,

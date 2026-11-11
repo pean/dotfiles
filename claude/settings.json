@@ -81,6 +81,8 @@
       "Bash(gh stack *)",
       "Bash(tmux list-sessions:*)",
       "Bash(tmux source-file:*)",
+      "Bash(rex send:*)",
+      "Bash(rex send-key:*)",
       "Bash(aerospace:*)",
       "Bash(aerospace list-workspaces:*)",
       "Bash(open -a Hammerspoon:*)",
@@ -237,6 +239,20 @@
       "Bash(*gh_token*)"
     ]
   },
+  "model": "opus",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true
@@ -246,6 +262,5 @@
   "theme": "custom:catppuccin",
   "editorMode": "vim",
   "autoCompactEnabled": true,
-  "skipAutoPermissionPrompt": true,
-  "model": "sonnet"
+  "skipAutoPermissionPrompt": true
 }
