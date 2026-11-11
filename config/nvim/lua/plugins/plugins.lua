@@ -55,7 +55,7 @@ end
 local nvimtree_ok, nvimtree = pcall(require, 'nvim-tree')
 if nvimtree_ok then
   nvimtree.setup({
-    filters = { dotfiles = false },
+    filters = { dotfiles = false, git_ignored = false },
     update_focused_file = { enable = true },
     hijack_directories = { auto_open = false },
   })
