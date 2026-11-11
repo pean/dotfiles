@@ -17,6 +17,21 @@ if gitsigns_ok then gitsigns.setup() end
 -- tmux navigator
 vim.g.tmux_navigator_disable_when_zoomed = 1
 
+-- Rex: same idea as vim-tmux-navigator. Move between splits, and at the edge
+-- hand over to Rex (the Rex side passes ctrl+hjkl through when nvim is focused).
+if vim.env.REX_BLOCK and (vim.env.TMUX or '') == '' then
+  local dirs = { h = 'left', j = 'down', k = 'up', l = 'right' }
+  for key, dir in pairs(dirs) do
+    vim.keymap.set('n', '<C-' .. key .. '>', function()
+      local win = vim.fn.winnr()
+      vim.cmd('wincmd ' .. key)
+      if vim.fn.winnr() == win then
+        vim.system({ 'rex', 'focus', dir })
+      end
+    end, { silent = true, desc = 'Navigate split or Rex pane (' .. dir .. ')' })
+  end
+end
+
 -- obsidian
 local obsidian_ok, obsidian = pcall(require, 'obsidian')
 if obsidian_ok then
