@@ -1,3 +1,8 @@
+-- In Rex (not tmux), the ctrl+hjkl maps below replace vim-tmux-navigator's.
+-- Must be set before the plugin loads, or its maps win.
+local in_rex = vim.env.REX_BLOCK ~= nil and (vim.env.TMUX or '') == ''
+if in_rex then vim.g.tmux_navigator_no_mappings = 1 end
+
 vim.pack.add({
   'https://github.com/github/copilot.vim',
   'https://gitlab.com/code-stats/code-stats-vim.git',
@@ -19,7 +24,7 @@ vim.g.tmux_navigator_disable_when_zoomed = 1
 
 -- Rex: same idea as vim-tmux-navigator. Move between splits, and at the edge
 -- hand over to Rex (the Rex side passes ctrl+hjkl through when nvim is focused).
-if vim.env.REX_BLOCK and (vim.env.TMUX or '') == '' then
+if in_rex then
   local dirs = { h = 'left', j = 'down', k = 'up', l = 'right' }
   for key, dir in pairs(dirs) do
     vim.keymap.set('n', '<C-' .. key .. '>', function()
