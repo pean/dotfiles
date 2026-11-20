@@ -1,20 +1,33 @@
 #!/usr/bin/env bash
 # Kill throwaway Rex sessions: an auto-generated label (e.g. "still-summit"),
 # exactly one pane, and that pane idle at a shell prompt.
-# Usage: rex-prune-sessions.sh [-n|--dry-run] [--keep LABEL]...
+# Usage: rex-prune-sessions.sh [-n|--dry-run] [-i|--interactive] [--keep LABEL]...
+# --interactive shows a dry run, asks before killing, then waits for a key
+# (for the prefix+D popup).
 # Always keeps $REX_SESSION (the session this runs from) and any --keep labels.
 set -euo pipefail
 
 dry_run=0
+interactive=0
 keep=()
+keep_args=()
 while [ $# -gt 0 ]; do
   case "$1" in
     -n|--dry-run) dry_run=1 ;;
-    --keep) keep+=("$2"); shift ;;
+    -i|--interactive) interactive=1 ;;
+    --keep) keep+=("$2"); keep_args+=(--keep "$2"); shift ;;
     *) echo "unknown arg: $1" >&2; exit 2 ;;
   esac
   shift
 done
+
+if [ "$interactive" = 1 ]; then
+  "$0" --dry-run "${keep_args[@]+"${keep_args[@]}"}"
+  read -rn1 -p "Kill these? [y/N] " answer; echo
+  [ "$answer" = y ] && "$0" "${keep_args[@]+"${keep_args[@]}"}"
+  read -rn1 -p "Press any key"
+  exit 0
+fi
 
 # Rex names new sessions adjective-noun. Anything else was named by you or twine.
 auto_label='^[a-z]+-[a-z]+$'
