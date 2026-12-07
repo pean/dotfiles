@@ -4,9 +4,7 @@
   ; path = ~/.gitconfig-signingkey
   ; SSH
   ; 1Password
-  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICMtjhZjUKmt6oFxggjVV8M/yVo7JhA0i/5UNhP5KXoU
-  ; Regular certificate
-  ; signingkey = ~/.ssh/id_ed25519.pub
+  signingkey = ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDSwMTW1TICbxixzcVUrJQPyocEHP3sR3zGOfXtvshvPrZA6tYUZiBOnAXNrGn+qcsw1cAYngpihVJ4ZuZV+BEBC651gJy//Zu4vBq9hKbK3fPrK88sq85pnQsXERSDNVemThql6Ff6X9w8gn1rlgCFgRC2lZFGELfObETXs2yOW9PI4ocxHsy23CO5SwnWXd63PZcX2MC+cFkFbRJaCAu44K9zI7uYyFM+PSQoPqxERBynh19QKzb5UhfWw0zQLN0Fl+7bAvjPh8l4lOpvwPo7u4Gf3Yyt0Xku7LC2sTY9FzZhWhiXzUJYduUvMWYlBsgsM62X7ne3WhizBXLNljhBzFSdhaZ9Pr4TVyAdHUIZi610Sdbp2K9D845tCfhr4TW1b/BCQBZu7BvkwbMx3QpMxVKs5mDuNiMKryk/b/7zgGEe3kJfqA5kBR6OIAEE4OhS92YovgOL/lWr2Z9PaGJx7lw4Ul2DQufZ2XR0F5cFNlc16ajYHEl/SyEijXo049jTtEZiU1abWOQmVruIGAsZl2fLBzaJSQLXjjVYAZxjeAyMOWLGr7+8QMZ4EpHMdUHYtpBsSPHZ8QAYZhnIgq+MsSrouSyN8kna/JPyM3iUo0Sisa7duXlaqwZFRCN11OwswyVpVRtAZVU0qipUnH7EbK8j1kAHA21nEVdq2OI4UQ==
 
 [alias]
   s = status -uall -s
