@@ -75,9 +75,11 @@
 [credential]
   helper = cache
 
-[url "git@github.com:"]
-  insteadOf = https://github.com/
+[url "https://github.com/"]
+  insteadOf = git@github.com:
 [credential "https://github.com"]
+  helper =
   helper = !/opt/homebrew/bin/gh auth git-credential
 [credential "https://gist.github.com"]
+  helper =
   helper = !/opt/homebrew/bin/gh auth git-credential
